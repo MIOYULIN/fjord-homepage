@@ -33,7 +33,7 @@ await Promise.all([
   emit('robots.txt',`User-agent: *\nAllow: /\nSitemap: ${url}sitemap.xml\n`),
   emit('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(site.nav).map(id=>`<url><loc>${escape(url.href)}${id==='home'?'':id+'.html'}</loc></url>`).join('')}</urlset>`),
   emit('favicon.svg',favicon),
-  read('src/heading.woff2.b64').then(data=>emit('fonts/heading.woff2',Buffer.from(data,'base64'))),
+  readFile('src/heading.woff2.b64','utf8').then(t=>writeFile('dist/fonts/heading.woff2',Buffer.from(t.trim(),'base64'))),
   copyFile(`${fonts}/LICENSE`,'dist/fonts/OFL.txt'),
   ...['three','lucide'].map(lib=>copyFile(`node_modules/${lib}/LICENSE`,`dist/${lib}-license.txt`)),
   build({entryPoints:{app:'src/app.js',styles:'src/world.css'},outdir:'dist',bundle:true,minify:true,format:'esm',splitting:true,chunkNames:'[name]-[hash]',target:'es2020',external:['./fonts/*'],tsconfigRaw:{}}),
