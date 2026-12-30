@@ -1,5 +1,5 @@
 {
-  "name": "diorama-homepage",
+  "name": "fjord-homepage",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.js",
@@ -22,6 +22,6 @@
     "sharp": "0.34.3",
     "tar-fs": "3.1.5"
   },
-  "description": "A personal homepage that is itself a Three.js 3D diorama world, with five standalone content pages.",
+  "description": "A static personal website with an interactive Three.js fjord and five standalone HTML pages for projects, a bio, experience, notes, and contact information.",
   "license": "AGPL-3.0-only"
 }

@@ -25,12 +25,6 @@ async function binary(){
 
 export async function withBrowser(run){
   const env={...process.env,FONTCONFIG_FILE:resolve('.local/fonts.conf')}
-  // This offline workspace supplies an optional IPC compatibility library.
-  // Keep it confined to the bundled headless browser, not the build or site.
-  if(!process.env.CHROMIUM_PATH&&!process.env.CHROME_PATH&&!env.LD_PRELOAD){
-    const ipc=resolve('.local/offline.so')
-    try{await access(ipc);env.LD_PRELOAD=ipc}catch{}
-  }
   const browser=await chromium.launch({executablePath:await binary(),headless:true,
     env,
     args:['--no-sandbox','--no-zygote','--single-process','--disable-gpu-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--enable-webgl','--ignore-gpu-blocklist']})
