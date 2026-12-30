@@ -1,0 +1,76 @@
+@import './styles.css';
+@import './reading.css';
+
+.atlas{overflow:hidden}
+.atlas main{height:100dvh;touch-action:pinch-zoom;user-select:none}
+.byline,.origin{position:absolute;left:var(--margin);bottom:var(--foot);min-height:44px;display:flex;align-items:center;gap:10px}
+.byline{font:18px/1.7 var(--serif)}
+.origin{font-size:15px}
+.origin:hover,.back:hover{text-decoration:underline;text-underline-offset:6px}
+.atlas main:has(.origin:not([hidden])) .byline{display:none}
+
+/* Screen-space annotations for the six fixed views. Keep the open channel clear. */
+.waypoint{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;display:flex;align-items:baseline;gap:11px;
+  width:max-content;min-height:46px;white-space:nowrap;padding:6px 3px;line-height:1.45;
+  text-shadow:0 1px 2px #081919,0 1px 6px #081919,0 1px 18px #132a27}
+.place{font:21px/1.5 var(--serif)}
+.subject{font-size:13px}
+.entry{display:none}
+.waypoint:after{content:'';position:absolute;left:3px;bottom:2px;height:1px;background:currentColor;box-shadow:0 1px 3px #0d201ea8;
+  width:calc(100% - 6px);opacity:.75;scale:.61 1;transform-origin:left;transition:scale .28s,opacity .25s}
+.waypoint:is(:hover,:focus-visible,[aria-current]):after{scale:1;opacity:1}
+.waypoint[aria-current]{display:grid;gap:3px;padding-bottom:9px;animation:settle .5s ease-out}
+.waypoint[aria-current] .subject{display:none}
+.waypoint[aria-current] .place{font:15px/1.6 Text,sans-serif}
+.waypoint[aria-current] .entry{display:flex;align-items:center;gap:12px;font:29px/1.4 var(--serif)}
+.entry svg{width:21px;height:21px;transition:translate .22s}
+.waypoint:hover .entry svg{translate:2px -2px}
+.shore:has([aria-current]) .waypoint:not([aria-current]) .place{font-size:18px}
+@keyframes settle{from{opacity:0;transform:translateY(6px)}}
+
+.shore{--cape:27%;--shore:64%;--hill:15%;--slope:38%;--cliff:72%;--path:69%;--wood:87%;--grove:48%;--pass:72%;--snow:25%}
+[data-stop="1"]{--x:var(--cape);--y:var(--shore)}
+[data-stop="2"]{--x:var(--hill);--y:var(--slope)}
+[data-stop="3"]{--x:var(--cliff);--y:var(--path)}
+[data-stop="4"]{--x:var(--wood);--y:var(--grove)}
+[data-stop="5"]{--x:var(--pass);--y:var(--snow)}
+[data-stage="1"] .shore{--cape:38%;--shore:72%;--hill:13%;--slope:34%;--cliff:70%;--path:60%;--wood:84%;--grove:39%;--pass:53%;--snow:26%}
+[data-stage="2"] .shore{--cape:32%;--shore:50%;--hill:56%;--slope:70%;--cliff:19%;--path:29%;--wood:87%;--grove:52%;--pass:71%;--snow:23%}
+[data-stage="3"] .shore{--cape:26%;--shore:60%;--hill:12%;--slope:36%;--cliff:55%;--path:70%;--wood:87%;--grove:34%;--pass:64%;--snow:25%}
+[data-stage="4"] .shore{--cape:35%;--shore:53%;--hill:15%;--slope:33%;--cliff:82%;--path:53%;--wood:55%;--grove:71%;--pass:79%;--snow:24%}
+[data-stage="5"] .shore{--cape:21%;--shore:58%;--hill:12%;--slope:33%;--cliff:68%;--path:47%;--wood:85%;--grove:27%;--pass:53%;--snow:76%}
+:root:is([data-stage="2"],[data-stage="5"]){--ridge-ink:#112421;--ridge-shadow:0 1px 2px white,0 0 10px #ffffffd9}
+
+@media(max-width:860px),(orientation:portrait){
+  .place{font-size:18px}
+  .subject{font-size:12px}
+  .waypoint{gap:8px;align-items:center;min-height:44px}
+  .waypoint[aria-current] .entry{font-size:24px;gap:7px}
+  .waypoint[aria-current] .place{font-size:14px}
+  .byline{font-size:16px}
+  .shore{--cape:25%;--shore:63%;--hill:22%;--slope:39%;--cliff:67%;--path:75%;--wood:80%;--grove:50%;--pass:72%;--snow:28%}
+  [data-stage="1"] .shore{--cape:34%;--shore:72%;--hill:23%;--slope:43%;--cliff:77%;--path:60%;--wood:79%;--grove:37%;--pass:39%;--snow:23%}
+  [data-stage="2"] .shore{--cape:24%;--shore:53%;--hill:56%;--slope:71%;--cliff:29%;--path:29%;--wood:78%;--grove:48%;--pass:75%;--snow:25%}
+  [data-stage="3"] .shore{--cape:22%;--shore:56%;--hill:24%;--slope:30%;--cliff:63%;--path:72%;--wood:79%;--grove:45%;--pass:71%;--snow:22%}
+  [data-stage="4"] .shore{--cape:23%;--shore:58%;--hill:24%;--slope:35%;--cliff:78%;--path:53%;--wood:50%;--grove:72%;--pass:76%;--snow:24%}
+  [data-stage="5"] .shore{--cape:22%;--shore:54%;--hill:29%;--slope:36%;--cliff:76%;--path:51%;--wood:79%;--grove:32%;--pass:50%;--snow:77%}
+}
+@media(orientation:portrait){
+  :root{--ridge-ink:#112421;--ridge-shadow:0 1px 2px white,0 0 10px #ffffffd9}
+  [data-stage="3"] [data-stop="2"]{color:var(--ridge-ink);text-shadow:var(--ridge-shadow)}
+}
+:root [data-stop="5"]{color:var(--ridge-ink,white);text-shadow:var(--ridge-shadow,var(--shadow))}
+:root[data-theme=dark] .shore{--ridge-ink:white;--ridge-shadow:var(--shadow)}
+@media(max-width:355px){
+  .waypoint .place,.shore:has([aria-current]) .waypoint:not([aria-current]) .place{font-size:16px}
+  .byline{font-size:15px}
+}
+@media(max-height:500px){
+  .byline,.origin{font-size:14px}
+  .waypoint[aria-current]{gap:0;padding-block:0 4px}
+  .waypoint[aria-current] .place{font-size:13px}
+  .waypoint[aria-current] .entry{font-size:21px}
+}
+@media(max-height:360px){
+  [data-stage="5"] .shore{--snow:71%}
+}

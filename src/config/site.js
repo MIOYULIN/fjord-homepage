@@ -1,0 +1,107 @@
+export const site = {
+  // 个人资料、导航及页面文案。网址请保留末尾的 /。
+  url: 'https://example.com/',
+  nav: { home:'首页', work:'项目', about:'关于', journey:'经历', notes:'笔记', contact:'联系' },
+  clock:['12','46'],
+  labels:{
+    skip:'跳到正文', stationsLabel:'沿岸的去处', settings:'环境设置', closeSettings:'收起设置',
+    darkTheme:'入夜', lightTheme:'回到白天', pause:'暂停动态', playLabel:'恢复动态',
+    expandWorld:'全屏', collapseWorld:'退出全屏', sound:'听风声', mute:'关闭风声',
+    returnTo:'回到', visit:'走到', enter:'穿雾去', enlarge:'放大', closeDialog:'合上图片',
+  },
+  entries:{work:'看项目',about:'关于我',journey:'读经历',notes:'翻笔记',contact:'读来信'},
+  loadingStages:{start:'准备',terrain:'山脊',vegetation:'草木',station:'岸线',shadow:'日影',
+    reflection:'倒影',render:'绘制',ready:'就绪'},
+  interiors:{work:'潮汐海岸',about:'山间草甸',journey:'岩层峡谷',notes:'雾中林地',contact:'冰川湖泊'},
+  stations: ['晨雾峡湾', '潮声岬角', '向阳山坡', '断崖石径', '松林深处', '雪岭山口'],
+  sceneDescription: '晨光下的峡湾，山脊、松林与雪峰倒映在湖面。从沿岸五处观景点穿过晨雾，前往海岸、草甸、峡谷、森林与冰湖。',
+  name: "林小满",
+  greeting: '我是',
+  homeLine: '，住在杭州。',
+  intro: "我把散步时拍的照片、沿路录下的声音和几篇日记放在这里。",
+  salutation: '你好，',
+  letter: [
+    '写到这里，湖对岸的山已经看不大清了。倒是水里的一小块冰，还亮着。',
+    '你最近在读什么？或是，家附近有没有一条你愿意多走一遍的路？',
+  ],
+  reply: '回信可以寄到',
+  signedAt: '写于湖边',
+  postscript: '附上路上攒的',
+  conjunction: '和',
+  email: "hello@example.com",
+  social: [
+    { name: "照片集", url: "https://example.com/photos" },
+    { name: "声音集", url: "https://example.com/audio" },
+    { name: "散步地图", url: "https://example.com/walks" },
+  ],
+  about: [
+    '我在杭州生活。出门常带一副耳机和一本小本子。',
+    '坐公交的时候听歌。走到陌生的街口，反倒会摘下耳机，听一听周围的声音。',
+    '有时拍张照片，有时录一小段雨声。小本子里夹着车票，记的都是下次散步想再来的地方。',
+    '不出门的日子，我就翻翻旧书，看看地图，写一行日记。',
+  ],
+  projects: [
+    {
+      title: "十二点四十六分",
+      type: "时间日记",
+      year: "2026",
+      desc: "连续四十二天，记下同一分钟正在做的事。",
+      cover: 'journal',
+      alt: '斜光下定格在十二点四十六分的翻页钟，底边有四十二道刻度',
+      detail:
+        "大部分时候我在吃午饭。有三天在等车，还有一天，我正站在桥下躲雨。",
+    },
+    {
+      title: "回家的岔路",
+      type: "照片集",
+      year: "2025",
+      desc: "有时提前一站下车，拍一张回家路上的照片。",
+      cover: 'postcard',
+      alt: '街角建筑的明暗立面与前景的圆形路牌',
+      detail: "最常走的那条路经过一家小店。翻到去年的照片，才想起这里以前卖的是早餐。",
+    },
+    {
+      title: "微光档案",
+      type: "夜间录音",
+      year: "2025",
+      desc: "天黑之后，从亮着灯的地方收集一段声音。",
+      cover: 'particles',
+      alt: '深色底片上层层起伏的录音波形',
+      detail: "第一段来自一家洗衣店。隔着玻璃门，滚筒转动的声音像很远的火车。",
+    },
+  ],
+  experience: [
+    {
+      date: "2024 至今",
+      title: "每周一条陌生的路",
+      text: "从家门口出发，每次选一条没走过的岔路。最近走到了一座只有三级台阶的小桥。",
+    },
+    {
+      date: "2021 – 2024",
+      title: "开始收集声音",
+      text: "第一次录下雨声后，我慢慢攒了一整个文件夹，里面最多的是车站广播。",
+    },
+    {
+      date: "2017 – 2021",
+      title: "搬到杭州",
+      text: "认路的方式是坐到公交终点，再从那里慢慢走回来。",
+    },
+  ],
+  notes: [
+    {
+      date: "2026.04",
+      title: "从公交车的最后一排看出去",
+      body: ['坐在最后一排，能同时看见两扇窗。左边是一段长长的围墙，右边的河面一闪一闪。','回来时我坐在同一个位置。河换到了左边，才注意到围墙中间有一道很窄的门。'],
+    },
+    {
+      date: "2026.02",
+      title: "一本只写一行的日记",
+      body: ['一月起，我试着每天只写一行。刚开始总是记天气，后来就开始记些没头没尾的句子。','今天这一行是：楼下的早餐店把没有靠背的凳子都换了。'],
+    },
+    {
+      date: "2025.11",
+      title: "雨停以后再录十秒",
+      body: ['等了半小时，雨总算小了。我正要关掉录音，听到屋檐的水落在空桶里。','回家把那段听了几遍。后来每次录音，我都习惯在最后多等十秒。'],
+    },
+  ],
+};

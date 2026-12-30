@@ -1,0 +1,27 @@
+{
+  "name": "diorama-homepage",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "preview": "node scripts/preview.js",
+    "dev": "npm run build && npm run preview",
+    "test": "node scripts/check.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-sc": "5.2.8",
+    "@fontsource/noto-sans-sc": "^5.2.5",
+    "lucide": "0.468.0",
+    "prettier": "^3.5.3",
+    "subset-font": "^2.4.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@sparticuz/chromium": "138.0.2",
+    "esbuild": "0.25.9",
+    "playwright-core": "1.53.2",
+    "sharp": "0.34.3",
+    "tar-fs": "3.1.5"
+  },
+  "description": "A personal homepage that is itself a Three.js 3D diorama world, with five standalone content pages.",
+  "license": "AGPL-3.0-only"
+}
